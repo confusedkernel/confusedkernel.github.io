@@ -10,7 +10,6 @@
   var scrubRow = document.getElementById("scrub-row");
   var scrub = document.getElementById("scrub");
   var counter = document.getElementById("counter");
-  var hint = document.getElementById("hint");
 
   var ANGLE = 62;     // side cards' turn, in degrees
   var projects = [];
@@ -286,7 +285,6 @@
     track.append.apply(track, cards);
     scrub.max = String(projects.length - 1);
     scrubRow.hidden = projects.length < 2;
-    hint.hidden = projects.length < 2;
     measure();
     layout();
     site.flow.ready = true;

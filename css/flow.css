@@ -3,6 +3,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 1rem;
 }
 
@@ -15,6 +16,9 @@
   position: relative;
   /* Full-bleed: side cards run off both edges of the window. */
   margin-inline: calc(50% - 50vw);
+  /* The empty band above the cards would otherwise count toward centering and
+     push the visible group (cards + scrub bar) low; drop it out of the flow. */
+  margin-top: calc(var(--top) * -1);
   height: calc(var(--top) * 2 + var(--ch));
   overflow: hidden;
   perspective: calc(var(--cw) * 3.6);
@@ -265,15 +269,6 @@
   min-width: 5ch;
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.hint {
-  text-align: center;
-  text-transform: uppercase;
-  font-size: .7rem;
-  letter-spacing: .08em;
-  color: var(--muted);
-  opacity: .7;
 }
 
 .status {
